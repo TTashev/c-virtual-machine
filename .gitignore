@@ -1,0 +1,5 @@
+x86vm
+x86vm.exe
+test_cpu
+test_cpu.exe
+*.o
