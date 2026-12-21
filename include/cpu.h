@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "instruction.h"
+
 /* General-purpose registers, in the order x86-64 itself numbers them. */
 typedef enum Reg {
     REG_RAX, REG_RCX, REG_RDX, REG_RBX,
@@ -29,6 +31,7 @@ typedef struct Cpu {
 
 void cpu_init(Cpu *cpu);
 const char *cpu_reg_name(Reg reg);
+Reg cpu_reg_from_name(const char *name);
 void cpu_dump(const Cpu *cpu, FILE *out);
 
 #endif

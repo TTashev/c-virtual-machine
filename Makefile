@@ -1,5 +1,5 @@
 CC ?= gcc
-CFLAGS ?= -std=c11 -Wall -Wextra -Werror -O2 -Iinclude
+CFLAGS ?= -std=c11 -g -Wall -Wextra -Werror -O2 -Iinclude
 
 ifeq ($(OS),Windows_NT)
 	EXE := .exe
@@ -16,11 +16,11 @@ TEST_BIN := test_cpu$(EXE)
 
 all: $(TARGET)
 
-$(TARGET): src/main.c src/cpu.c include/cpu.h
-	$(CC) $(CFLAGS) -o $@ src/main.c src/cpu.c
+$(TARGET): src/main.c src/cpu.c include/cpu.h include/parser.h
+	$(CC) $(CFLAGS) -o $@ src/main.c src/cpu.c src/parser.c
 
-$(TEST_BIN): tests/test_cpu.c src/cpu.c include/cpu.h
-	$(CC) $(CFLAGS) -o $@ tests/test_cpu.c src/cpu.c
+$(TEST_BIN): tests/test_cpu.c src/cpu.c include/cpu.h include/parser.h
+	$(CC) $(CFLAGS) -o $@ tests/test_cpu.c src/cpu.c src/parser.c
 
 test: $(TEST_BIN)
 	./$(TEST_BIN)
